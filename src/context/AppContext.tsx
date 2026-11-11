@@ -40,10 +40,13 @@ interface AppContextType {
   isVideoModalOpen: boolean;
   isSuperAdminModalOpen: boolean;
   activeDonationDesignation?: string;
+  videoUrl: string;
+  videoTitle: string;
+  setVideoUrl: (url: string, title?: string) => void;
   navigateTo: (page: PageId, programId?: ProgramId, reportSlug?: string) => void;
   openDonationModal: (designation?: string) => void;
   closeDonationModal: () => void;
-  openVideoModal: () => void;
+  openVideoModal: (urlOrEvent?: string | React.MouseEvent, title?: string) => void;
   closeVideoModal: () => void;
   openSuperAdminModal: () => void;
   closeSuperAdminModal: () => void;
@@ -193,6 +196,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [isSuperAdminModalOpen, setIsSuperAdminModalOpen] = useState(false);
 
+  const [videoUrl, setVideoUrlState] = useState<string>(() =>
+    getStoredItem<string>('featured_video_url', 'https://www.youtube.com/watch?v=CfuhJXufOsk')
+  );
+  const [videoTitle, setVideoTitleState] = useState<string>(() =>
+    getStoredItem<string>('featured_video_title', 'Mercy Link Foundation Africa Documentary')
+  );
+
   // Sync to localStorage
   useEffect(() => setStoredItem('programs', programs), [programs]);
   useEffect(() => setStoredItem('reports', reports), [reports]);
@@ -204,6 +214,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => setStoredItem('donations', donationRecords), [donationRecords]);
   useEffect(() => setStoredItem('subscribers', subscribers), [subscribers]);
   useEffect(() => setStoredItem('user_session', currentUser), [currentUser]);
+  useEffect(() => setStoredItem('featured_video_url', videoUrl), [videoUrl]);
+  useEffect(() => setStoredItem('featured_video_title', videoTitle), [videoTitle]);
 
   const navigateTo = (page: PageId, programId?: ProgramId, reportSlug?: string) => {
     setCurrentPage(page);
@@ -225,7 +237,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsDonationModalOpen(false);
   };
 
-  const openVideoModal = () => setIsVideoModalOpen(true);
+  const setVideoUrl = (url: string, title?: string) => {
+    setVideoUrlState(url);
+    if (title) setVideoTitleState(title);
+  };
+
+  const openVideoModal = (urlOrEvent?: string | React.MouseEvent, title?: string) => {
+    if (typeof urlOrEvent === 'string') {
+      setVideoUrlState(urlOrEvent);
+    }
+    if (title) setVideoTitleState(title);
+    setIsVideoModalOpen(true);
+  };
   const closeVideoModal = () => setIsVideoModalOpen(false);
 
   const openSuperAdminModal = () => setIsSuperAdminModalOpen(true);
@@ -372,6 +395,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser,
         isDonationModalOpen,
         isVideoModalOpen,
+        videoUrl,
+        videoTitle,
+        setVideoUrl,
         isSuperAdminModalOpen,
         activeDonationDesignation,
         navigateTo,

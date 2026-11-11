@@ -8,6 +8,8 @@ import {
   Shield,
   Phone,
   ChevronDown,
+  ChevronRight,
+  Calendar,
   Search,
   Lock,
   BookOpen,
@@ -34,6 +36,7 @@ export const Header: React.FC = () => {
   const [programsDropdownOpen, setProgramsDropdownOpen] = useState(false);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
   const [childrenDropdownOpen, setChildrenDropdownOpen] = useState(false);
+  const [childrenSubmenuOpen, setChildrenSubmenuOpen] = useState(false);
 
   // References and debounce timers for robust, intact dropdown interactions
   const aboutRef = useRef<HTMLDivElement>(null);
@@ -42,13 +45,16 @@ export const Header: React.FC = () => {
   const aboutTimerRef = useRef<NodeJS.Timeout | null>(null);
   const programsTimerRef = useRef<NodeJS.Timeout | null>(null);
   const childrenTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const childrenSubmenuTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleAboutEnter = () => {
     if (aboutTimerRef.current) clearTimeout(aboutTimerRef.current);
     if (programsTimerRef.current) clearTimeout(programsTimerRef.current);
     if (childrenTimerRef.current) clearTimeout(childrenTimerRef.current);
+    if (childrenSubmenuTimerRef.current) clearTimeout(childrenSubmenuTimerRef.current);
     setProgramsDropdownOpen(false);
     setChildrenDropdownOpen(false);
+    setChildrenSubmenuOpen(false);
     setAboutDropdownOpen(true);
   };
 
@@ -63,6 +69,7 @@ export const Header: React.FC = () => {
     if (programsTimerRef.current) clearTimeout(programsTimerRef.current);
     if (aboutTimerRef.current) clearTimeout(aboutTimerRef.current);
     if (childrenTimerRef.current) clearTimeout(childrenTimerRef.current);
+    if (childrenSubmenuTimerRef.current) clearTimeout(childrenSubmenuTimerRef.current);
     setAboutDropdownOpen(false);
     setChildrenDropdownOpen(false);
     setProgramsDropdownOpen(true);
@@ -72,7 +79,21 @@ export const Header: React.FC = () => {
     if (programsTimerRef.current) clearTimeout(programsTimerRef.current);
     programsTimerRef.current = setTimeout(() => {
       setProgramsDropdownOpen(false);
-    }, 200);
+      setChildrenSubmenuOpen(false);
+    }, 300);
+  };
+
+  const handleChildrenSubmenuEnter = () => {
+    if (childrenSubmenuTimerRef.current) clearTimeout(childrenSubmenuTimerRef.current);
+    if (programsTimerRef.current) clearTimeout(programsTimerRef.current);
+    setChildrenSubmenuOpen(true);
+  };
+
+  const handleChildrenSubmenuLeave = () => {
+    if (childrenSubmenuTimerRef.current) clearTimeout(childrenSubmenuTimerRef.current);
+    childrenSubmenuTimerRef.current = setTimeout(() => {
+      setChildrenSubmenuOpen(false);
+    }, 300);
   };
 
   const handleChildrenEnter = () => {
@@ -156,6 +177,7 @@ export const Header: React.FC = () => {
 
   const navLinks: { label: string; page: PageId }[] = [
     { label: 'Home', page: 'home' },
+    { label: 'Events', page: 'events' },
     { label: 'Reports', page: 'reports' },
     { label: 'Get Involved', page: 'get-involved' },
     { label: 'Contact', page: 'contact' },
@@ -165,11 +187,13 @@ export const Header: React.FC = () => {
     if (aboutTimerRef.current) clearTimeout(aboutTimerRef.current);
     if (programsTimerRef.current) clearTimeout(programsTimerRef.current);
     if (childrenTimerRef.current) clearTimeout(childrenTimerRef.current);
+    if (childrenSubmenuTimerRef.current) clearTimeout(childrenSubmenuTimerRef.current);
     navigateTo(page, programId);
     setMobileMenuOpen(false);
     setProgramsDropdownOpen(false);
     setAboutDropdownOpen(false);
     setChildrenDropdownOpen(false);
+    setChildrenSubmenuOpen(false);
   };
 
   return (
@@ -368,11 +392,11 @@ export const Header: React.FC = () => {
 
               {programsDropdownOpen && (
                 <div
-                  className="absolute top-full left-0 pt-2 z-50 w-64"
+                  className="absolute top-full left-0 pt-2 z-50 w-72 sm:w-80"
                   onMouseEnter={handleProgramsEnter}
                   onMouseLeave={handleProgramsLeave}
                 >
-                  <div className="bg-white rounded-2xl shadow-2xl border border-stone-200/90 py-2.5 overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150 ring-1 ring-black/5">
+                  <div className="bg-white rounded-2xl shadow-2xl border border-stone-200/90 py-2.5 relative animate-in fade-in slide-in-from-top-1 duration-150 ring-1 ring-black/5">
                     <button
                       onClick={() => handleNavClick('programs')}
                       className="w-full text-left px-4 py-2 text-xs font-bold text-[#000a37] hover:bg-stone-50 border-b border-stone-100 uppercase tracking-wider flex items-center justify-between"
@@ -416,15 +440,151 @@ export const Header: React.FC = () => {
                     >
                       Family Foundations
                     </button>
-                    <button
-                      onClick={() => {
-                        navigateTo('program-detail', 'childrens-ministry');
-                        setProgramsDropdownOpen(false);
-                      }}
-                      className="w-full text-left px-4 py-2 text-xs normal-case text-stone-700 hover:bg-stone-50 hover:text-[#ef5a20] transition-colors"
+
+                    {/* Children's Ministry with High-Visibility Desktop Sub-Dropdown */}
+                    <div
+                      className="relative"
+                      onMouseEnter={handleChildrenSubmenuEnter}
+                      onMouseLeave={handleChildrenSubmenuLeave}
                     >
-                      Children's Ministry
-                    </button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setChildrenSubmenuOpen((prev) => !prev);
+                        }}
+                        className={`w-[calc(100%-16px)] mx-2 my-1 text-left px-3.5 py-2.5 text-xs rounded-xl transition-all flex items-center justify-between group cursor-pointer ${
+                          currentPage === 'children-ministry' ||
+                          currentPage === 'children-services' ||
+                          currentPage === 'education-fund' ||
+                          (currentPage === 'program-detail' && selectedProgramId === 'childrens-ministry') ||
+                          childrenSubmenuOpen
+                            ? 'bg-[#000a37] text-white shadow-md font-bold'
+                            : 'bg-orange-50/80 hover:bg-orange-100 text-[#000a37] border border-[#ef5a20]/30 font-semibold'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Smile className={`w-4 h-4 shrink-0 ${childrenSubmenuOpen ? 'text-[#ef5a20]' : 'text-[#ef5a20]'}`} />
+                          <span className="font-bold">Children's Ministry</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                            childrenSubmenuOpen
+                              ? 'bg-[#ef5a20] text-white'
+                              : 'bg-[#ef5a20]/15 text-[#ef5a20]'
+                          }`}>
+                            Services & Fund
+                          </span>
+                          <ChevronRight
+                            className={`w-3.5 h-3.5 transition-transform ${
+                              childrenSubmenuOpen
+                                ? 'translate-x-1 text-[#ef5a20]'
+                                : 'text-stone-400 group-hover:translate-x-0.5 group-hover:text-[#ef5a20]'
+                            }`}
+                          />
+                        </div>
+                      </button>
+
+                      {/* Prominent High-Visibility Desktop Flyout Sub-Dropdown */}
+                      {childrenSubmenuOpen && (
+                        <div
+                          className="absolute left-full -top-8 pl-3 z-[100] w-84 sm:w-96 select-none"
+                          onMouseEnter={handleChildrenSubmenuEnter}
+                          onMouseLeave={handleChildrenSubmenuLeave}
+                        >
+                          <div className="bg-white rounded-3xl shadow-[0_25px_60px_rgba(0,10,55,0.35)] border-2 border-[#ef5a20] overflow-hidden ring-2 ring-black/5 animate-in fade-in slide-in-from-left-2 duration-150">
+                            {/* Header Strip with Navy Gradient */}
+                            <div className="bg-gradient-to-r from-[#000a37] via-[#091b5c] to-[#000a37] px-5 py-3.5 text-white flex items-center justify-between border-b border-stone-800">
+                              <div className="flex items-center gap-2">
+                                <Sparkles className="w-4 h-4 text-[#ef5a20]" />
+                                <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#ef5a20]">
+                                  Children's Ministry Programs
+                                </span>
+                              </div>
+                              <span className="text-[10px] font-bold text-stone-200 bg-white/10 px-2 py-0.5 rounded-full border border-white/20">
+                                12,500+ Weekly
+                              </span>
+                            </div>
+
+                            {/* Sub-menu Cards */}
+                            <div className="p-4 space-y-3 bg-gradient-to-b from-[#FAF9F6]/60 to-white">
+                              {/* 1. Children Services Card */}
+                              <div
+                                onClick={() => {
+                                  handleNavClick('children-ministry');
+                                  setProgramsDropdownOpen(false);
+                                  setChildrenSubmenuOpen(false);
+                                }}
+                                className="group/item p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#ef5a20] hover:shadow-md transition-all cursor-pointer flex items-start gap-3.5 text-left"
+                              >
+                                <div className="w-10 h-10 rounded-xl bg-orange-50 border border-[#ef5a20]/30 text-[#ef5a20] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                                  <Smile className="w-5 h-5" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between">
+                                    <h4 className="font-['Manrope'] font-bold text-sm text-[#000a37] group-hover/item:text-[#ef5a20] transition-colors">
+                                      Children Services
+                                    </h4>
+                                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover/item:text-[#ef5a20] group-hover/item:translate-x-1 transition-all shrink-0" />
+                                  </div>
+                                  <p className="text-[11px] text-stone-600 leading-snug mt-1">
+                                    Community Bible Hubs, Sunday school teacher mentoring & safe children fellowship clubs.
+                                  </p>
+                                  <span className="inline-block mt-1.5 text-[9px] font-bold uppercase tracking-wider text-[#ef5a20] bg-orange-50 px-2 py-0.5 rounded-md">
+                                    Explore Services →
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* 2. Education Fund Card */}
+                              <div
+                                onClick={() => {
+                                  handleNavClick('children-ministry');
+                                  setProgramsDropdownOpen(false);
+                                  setChildrenSubmenuOpen(false);
+                                }}
+                                className="group/item p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#ef5a20] hover:shadow-md transition-all cursor-pointer flex items-start gap-3.5 text-left"
+                              >
+                                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-[#000a37] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                                  <GraduationCap className="w-5 h-5 text-[#ef5a20]" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between">
+                                    <h4 className="font-['Manrope'] font-bold text-sm text-[#000a37] group-hover/item:text-[#ef5a20] transition-colors">
+                                      Education Fund
+                                    </h4>
+                                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover/item:text-[#ef5a20] group-hover/item:translate-x-1 transition-all shrink-0" />
+                                  </div>
+                                  <p className="text-[11px] text-stone-600 leading-snug mt-1">
+                                    School fee grants for orphans and vulnerable learners, application review & tuition sponsorships.
+                                  </p>
+                                  <span className="inline-block mt-1.5 text-[9px] font-bold uppercase tracking-wider text-[#000a37] bg-blue-50 px-2 py-0.5 rounded-md">
+                                    View Fund & Apply →
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* 3. Raising Hope Curriculum Link */}
+                              <div className="pt-1">
+                                <button
+                                  onClick={() => {
+                                    navigateTo('program-detail', 'childrens-ministry');
+                                    setProgramsDropdownOpen(false);
+                                    setChildrenSubmenuOpen(false);
+                                  }}
+                                  className="w-full text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200/80 transition-colors flex items-center justify-between group/rh cursor-pointer"
+                                >
+                                  <span className="text-xs font-bold text-[#000a37] group-hover/rh:text-[#ef5a20] transition-colors">
+                                    "Raising Hope" Discipleship Model & Curriculum
+                                  </span>
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#ef5a20] group-hover/rh:translate-x-1 transition-transform" />
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
                     <button
                       onClick={() => {
                         navigateTo('program-detail', 'better-life-program');
@@ -434,225 +594,30 @@ export const Header: React.FC = () => {
                     >
                       The Better Life Program
                     </button>
+
+                    <button
+                      onClick={() => {
+                        navigateTo('program-detail', 'youth-empowerment');
+                        setProgramsDropdownOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-2 text-xs normal-case text-stone-700 hover:bg-stone-50 hover:text-[#ef5a20] transition-colors"
+                    >
+                      Youth Empowerment
+                    </button>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Children's Ministry Dropdown */}
-            <div
-              ref={childrenRef}
-              className="relative py-2"
-              onMouseEnter={handleChildrenEnter}
-              onMouseLeave={handleChildrenLeave}
+            {/* Events Page Link - Replaced Children Services on top nav */}
+            <button
+              onClick={() => handleNavClick('events')}
+              className={`hover:text-[#ef5a20] transition-colors whitespace-nowrap shrink-0 pb-1 font-bold ${
+                currentPage === 'events' ? 'text-[#ef5a20] border-b-2 border-[#ef5a20]' : ''
+              }`}
             >
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setAboutDropdownOpen(false);
-                  setProgramsDropdownOpen(false);
-                  navigateTo('children-ministry');
-                  setChildrenDropdownOpen((prev) => !prev);
-                }}
-                className={`flex items-center gap-1.5 hover:text-[#ef5a20] transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer select-none font-bold ${
-                  currentPage === 'children-ministry' ||
-                  currentPage === 'children-services' ||
-                  currentPage === 'education-fund' ||
-                  (currentPage === 'program-detail' && selectedProgramId === 'childrens-ministry')
-                    ? 'text-[#ef5a20] border-b-2 border-[#ef5a20]'
-                    : ''
-                }`}
-                aria-expanded={childrenDropdownOpen}
-              >
-                <span>Children's Ministry</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#687381] transition-transform duration-200 ${
-                    childrenDropdownOpen ? 'rotate-180 text-[#ef5a20]' : ''
-                  }`}
-                />
-              </button>
-
-              {childrenDropdownOpen && (
-                <div
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-[680px]"
-                  onMouseEnter={handleChildrenEnter}
-                  onMouseLeave={handleChildrenLeave}
-                >
-                  <div className="bg-white rounded-3xl shadow-2xl border border-stone-200/90 overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150 ring-1 ring-black/5">
-                    {/* Header Strip */}
-                    <div className="bg-gradient-to-r from-[#000a37] via-[#081b5c] to-[#000a37] px-6 py-3.5 text-white flex items-center justify-between border-b border-stone-800">
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-[#ef5a20]" />
-                        <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#ef5a20]">
-                          Children's Ministry: Services & Education Fund
-                        </span>
-                      </div>
-                      <button
-                        onClick={() => {
-                          navigateTo('children-ministry');
-                          setChildrenDropdownOpen(false);
-                        }}
-                        className="text-[11px] font-bold text-stone-300 hover:text-white transition-colors cursor-pointer"
-                      >
-                        Visit Children's Ministry Page →
-                      </button>
-                    </div>
-
-                    {/* 2-Card Showcase Grid with Vision/Mission Page Image Design */}
-                    <div className="p-5 grid grid-cols-2 gap-5 bg-gradient-to-b from-[#FAF9F6]/40 to-white">
-                      {/* Card 1: Children Services */}
-                      <div
-                        onClick={() => handleNavClick('children-ministry')}
-                        className="group bg-white rounded-2xl p-4 border border-stone-200/80 hover:border-[#ef5a20]/60 hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden text-left"
-                      >
-                        {/* Sunburst radial tick marks SVG watermark matching Vision & Mission page */}
-                        <svg
-                          className="absolute -top-3 -right-3 w-20 h-20 text-[#ef5a20]/30 pointer-events-none z-0 select-none"
-                          viewBox="0 0 100 100"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M 12 58 A 44 44 0 0 1 58 12"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeDasharray="2 3"
-                            opacity="0.5"
-                          />
-                          <line x1="8" y1="58" x2="0" y2="58" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="11" y1="48" x2="3" y2="45" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="15" y1="39" x2="8" y2="34" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="21" y1="31" x2="15" y2="25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="28" y1="24" x2="23" y2="17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="37" y1="18" x2="33" y2="10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="47" y1="14" x2="45" y2="5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="58" y1="12" x2="58" y2="2" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                        </svg>
-
-                        <div className="space-y-3 relative z-10">
-                          {/* Image Thumbnail with charity-image-shape */}
-                          <div className="relative h-36 w-full charity-image-shape overflow-hidden bg-stone-100 border border-stone-200/80 shadow-sm">
-                            <img
-                              src="https://i.postimg.cc/bwdc13G6/Whats-App-Image-2026-10-22-at-5-13-54-PM.jpg"
-                              alt="Children in Community Bible Hubs"
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src =
-                                  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80';
-                              }}
-                            />
-                            <div className="absolute top-2.5 left-2.5">
-                              <span className="text-[9px] font-extrabold uppercase tracking-wider text-white bg-[#000a37]/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/20">
-                                12,500+ Weekly
-                              </span>
-                            </div>
-                          </div>
-
-                          <div>
-                            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#ef5a20]">
-                              <Smile className="w-3.5 h-3.5" />
-                              <span>Discipleship & Community Care</span>
-                            </div>
-                            <h4 className="font-['Manrope'] font-bold text-sm text-[#000a37] group-hover:text-[#ef5a20] transition-colors mt-0.5">
-                              Children Services
-                            </h4>
-                            <p className="text-[11px] text-stone-600 leading-snug line-clamp-2 mt-1">
-                              Community Bible Hubs, Sunday school teacher mentoring, safe learning spaces, and character formation.
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-[#000a37] group-hover:text-[#ef5a20] transition-colors relative z-10">
-                          <span>Explore Children Services</span>
-                          <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-
-                      {/* Card 2: Education Fund */}
-                      <div
-                        onClick={() => handleNavClick('children-ministry')}
-                        className="group bg-white rounded-2xl p-4 border border-stone-200/80 hover:border-[#ef5a20]/60 hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden text-left"
-                      >
-                        {/* Sunburst radial tick marks SVG watermark matching Vision & Mission page */}
-                        <svg
-                          className="absolute -top-3 -right-3 w-20 h-20 text-[#ef5a20]/30 pointer-events-none z-0 select-none"
-                          viewBox="0 0 100 100"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M 12 58 A 44 44 0 0 1 58 12"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeDasharray="2 3"
-                            opacity="0.5"
-                          />
-                          <line x1="8" y1="58" x2="0" y2="58" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="11" y1="48" x2="3" y2="45" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="15" y1="39" x2="8" y2="34" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="21" y1="31" x2="15" y2="25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="28" y1="24" x2="23" y2="17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="37" y1="18" x2="33" y2="10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="47" y1="14" x2="45" y2="5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                          <line x1="58" y1="12" x2="58" y2="2" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                        </svg>
-
-                        <div className="space-y-3 relative z-10">
-                          {/* Image Thumbnail with charity-image-shape */}
-                          <div className="relative h-36 w-full charity-image-shape overflow-hidden bg-stone-100 border border-stone-200/80 shadow-sm">
-                            <img
-                              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"
-                              alt="Vulnerable children receiving educational support"
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                            <div className="absolute top-2.5 left-2.5">
-                              <span className="text-[9px] font-extrabold uppercase tracking-wider text-white bg-[#ef5a20]/95 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/20">
-                                Tuition & Grants
-                              </span>
-                            </div>
-                          </div>
-
-                          <div>
-                            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#ef5a20]">
-                              <GraduationCap className="w-3.5 h-3.5" />
-                              <span>Academic Sponsorship & Aid</span>
-                            </div>
-                            <h4 className="font-['Manrope'] font-bold text-sm text-[#000a37] group-hover:text-[#ef5a20] transition-colors mt-0.5">
-                              Education Fund
-                            </h4>
-                            <p className="text-[11px] text-stone-600 leading-snug line-clamp-2 mt-1">
-                              School fee grants for orphans and vulnerable learners, application review, and tracking portal.
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-[#000a37] group-hover:text-[#ef5a20] transition-colors relative z-10">
-                          <span>View Education Fund & Apply</span>
-                          <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom Strip: Raising Hope Curriculum */}
-                    <div className="bg-stone-50 px-6 py-2.5 border-t border-stone-200/80 flex items-center justify-between text-[11px]">
-                      <div className="flex items-center gap-2 text-stone-600">
-                        <span className="font-bold text-[#000a37]">Core Curriculum:</span>
-                        <span className="text-stone-500">"Raising Hope" (Connected · Perfected · Directed)</span>
-                      </div>
-                      <button
-                        onClick={() => {
-                          navigateTo('program-detail', 'childrens-ministry');
-                          setChildrenDropdownOpen(false);
-                        }}
-                        className="text-[#ef5a20] hover:text-[#d94a14] font-bold cursor-pointer"
-                      >
-                        Learn About Raising Hope →
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+              Events
+            </button>
 
             <button
               onClick={() => handleNavClick('reports')}
@@ -863,6 +828,17 @@ export const Header: React.FC = () => {
                 Raising Hope Program Overview & Curriculum →
               </button>
             </div>
+
+            <button
+              onClick={() => handleNavClick('events')}
+              className={`block w-full text-left py-2.5 px-3 rounded-xl text-xs uppercase font-bold tracking-wider transition-colors ${
+                currentPage === 'events'
+                  ? 'bg-[#000a37] text-white'
+                  : 'text-[#242B33] hover:bg-stone-100'
+              }`}
+            >
+              Events
+            </button>
 
             <button
               onClick={() => handleNavClick('reports')}

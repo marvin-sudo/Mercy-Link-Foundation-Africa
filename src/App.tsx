@@ -18,6 +18,7 @@ import { ChildrenMinistryPage } from './pages/ChildrenMinistryPage';
 import { ChildrenServicesPage } from './pages/ChildrenServicesPage';
 import { EducationFundPage } from './pages/EducationFundPage';
 import { ReportsPage } from './pages/ReportsPage';
+import { EventsPage } from './pages/EventsPage';
 import { GetInvolvedPage } from './pages/GetInvolvedPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminCMS } from './pages/AdminCMS';
@@ -41,6 +42,7 @@ const MainContent: React.FC = () => {
       {(currentPage === 'children-ministry' ||
         currentPage === 'children-services' ||
         currentPage === 'education-fund') && <ChildrenMinistryPage />}
+      {currentPage === 'events' && <EventsPage />}
       {currentPage === 'reports' && <ReportsPage />}
       {currentPage === 'get-involved' && <GetInvolvedPage />}
       {currentPage === 'contact' && <ContactPage />}

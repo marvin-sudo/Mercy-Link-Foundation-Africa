@@ -6,6 +6,7 @@ export type PageId =
   | 'vision-mission-values'
   | 'programs'
   | 'program-detail'
+  | 'events'
   | 'reports'
   | 'children-ministry'
   | 'children-services'
