@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { NationsImpactedSection } from '../components/NationsImpactedSection';
 import { UgandaMapGraphic } from '../components/UgandaMapGraphic';
+import { HomeEventCountdown } from '../components/HomeEventCountdown';
 import {
   Heart,
   ArrowRight,
@@ -157,6 +158,9 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Live Automatic Event Countdown (One Event at a Time, EAT) */}
+      <HomeEventCountdown />
 
       {/* =========================================================================
           SECTION 2: "WHO WE ARE" / "Make a Difference"

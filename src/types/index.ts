@@ -78,8 +78,12 @@ export interface EventItem {
   id: string;
   title: string;
   date: string;
+  endDate?: string;
+  startTime?: string;
+  dateLabel?: string;
   time: string;
   location: string;
+  imageUrl?: string;
   isVirtual: boolean;
   description: string;
   category: string;

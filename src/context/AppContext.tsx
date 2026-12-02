@@ -117,9 +117,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return canonical ? { ...r, featuredImage: canonical.featuredImage } : r;
     });
   });
-  const [events, setEvents] = useState<EventItem[]>(() =>
-    getStoredItem<EventItem[]>('events', INITIAL_EVENTS)
-  );
+  const [events, setEvents] = useState<EventItem[]>(() => {
+    const stored = getStoredItem<EventItem[]>('events_v2', INITIAL_EVENTS);
+    if (!stored || stored.length === 0) return INITIAL_EVENTS;
+    return stored.map((evt) => {
+      const canonical = INITIAL_EVENTS.find((init) => init.id === evt.id);
+      return canonical ? { ...evt, imageUrl: canonical.imageUrl } : evt;
+    });
+  });
   const [impactMetrics, setImpactMetrics] = useState<ImpactMetric[]>(() =>
     getStoredItem<ImpactMetric[]>('impact_metrics', INITIAL_IMPACT_METRICS)
   );
@@ -206,7 +211,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Sync to localStorage
   useEffect(() => setStoredItem('programs', programs), [programs]);
   useEffect(() => setStoredItem('reports', reports), [reports]);
-  useEffect(() => setStoredItem('events', events), [events]);
+  useEffect(() => setStoredItem('events_v2', events), [events]);
   useEffect(() => setStoredItem('impact_metrics', impactMetrics), [impactMetrics]);
   useEffect(() => setStoredItem('contact_info', contactInfo), [contactInfo]);
   useEffect(() => setStoredItem('enquiries', enquiries), [enquiries]);
