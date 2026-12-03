@@ -133,9 +133,10 @@ export const VisionMissionValuesPage: React.FC = () => {
                   {/* Left tall card */}
                   <div className="col-span-6 relative h-[240px] sm:h-[360px] lg:h-[390px] charity-image-shape overflow-hidden shadow-[0_15px_30px_rgba(23,50,77,0.14)] border border-stone-200/60 bg-stone-100 group">
                     <img
-                      src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
-                      alt="Donation relief box and community outreach"
+                      src="https://i.postimg.cc/Gm02zW6c/Whats-App-Image-2026-12-02-at-7-53-12-PM.jpg"
+                      alt="Mercy Link Foundation Africa vision outreach"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+                      referrerPolicy="no-referrer"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = '/assets/aistudio/Donation_WordPress_Theme_2aed6214.jpg';
                       }}
@@ -150,9 +151,10 @@ export const VisionMissionValuesPage: React.FC = () => {
                     {/* Top Right card */}
                     <div className="relative h-[114px] sm:h-[172px] lg:h-[187px] charity-image-shape overflow-hidden shadow-[0_12px_24px_rgba(23,50,77,0.1)] border border-stone-200/60 bg-stone-100 group">
                       <img
-                        src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"
-                        alt="Clothing distribution and child welfare"
+                        src="https://i.postimg.cc/3NXKqRPb/Whats-App-Image-2026-12-02-at-7-53-16-PM.jpg"
+                        alt="Community ministry and leadership vision"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+                        referrerPolicy="no-referrer"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = '/assets/aistudio/Donation_WordPress_Theme_2aed6214.jpg';
                         }}
@@ -162,9 +164,10 @@ export const VisionMissionValuesPage: React.FC = () => {
                     {/* Bottom Right card */}
                     <div className="relative h-[142px] sm:h-[172px] lg:h-[187px] charity-image-shape overflow-hidden shadow-[0_12px_24px_rgba(23,50,77,0.1)] border border-stone-200/60 bg-stone-100 group">
                       <img
-                        src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=800&q=80"
-                        alt="Essential supplies and packages for vulnerable families"
+                        src="https://i.postimg.cc/J4Rmn1wb/Whats-App-Image-2026-12-02-at-7-53-12-PM-(1).jpg"
+                        alt="Transforming communities across Uganda"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+                        referrerPolicy="no-referrer"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = '/assets/aistudio/Donation_WordPress_Theme_2aed6214.jpg';
                         }}
@@ -320,9 +323,13 @@ export const VisionMissionValuesPage: React.FC = () => {
                   {/* Left tall card */}
                   <div className="col-span-6 relative h-[240px] sm:h-[360px] lg:h-[390px] charity-image-shape overflow-hidden shadow-[0_15px_30px_rgba(23,50,77,0.14)] border border-stone-200/60 bg-stone-100 group">
                     <img
-                      src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80"
-                      alt="Pastors and church planter training fellowship"
+                      src="https://i.postimg.cc/fRkGty8w/Whats-App-Image-2026-12-02-at-7-53-16-PM-(1).jpg"
+                      alt="Mercy Link Foundation Africa mission field outreach"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = '/assets/aistudio/Donation_WordPress_Theme_2aed6214.jpg';
+                      }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#000a37]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 sm:p-4">
                       <span className="text-[10px] sm:text-[11px] font-bold text-white uppercase tracking-wider">Church Equipping</span>
@@ -334,18 +341,26 @@ export const VisionMissionValuesPage: React.FC = () => {
                     {/* Top Right card */}
                     <div className="relative h-[114px] sm:h-[172px] lg:h-[187px] charity-image-shape overflow-hidden shadow-[0_12px_24px_rgba(23,50,77,0.1)] border border-stone-200/60 bg-stone-100 group">
                       <img
-                        src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80"
-                        alt="Mother and child family foundations support"
+                        src="https://i.postimg.cc/5N2GTjdk/Whats-App-Image-2026-12-02-at-7-53-18-PM.jpg"
+                        alt="Empowering children and families"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/assets/aistudio/Donation_WordPress_Theme_2aed6214.jpg';
+                        }}
                       />
                     </div>
 
                     {/* Bottom Right card */}
                     <div className="relative h-[114px] sm:h-[172px] lg:h-[187px] charity-image-shape overflow-hidden shadow-[0_12px_24px_rgba(23,50,77,0.1)] border border-stone-200/60 bg-stone-100 group">
                       <img
-                        src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80"
-                        alt="Disability and vulnerable community care"
+                        src="https://i.postimg.cc/MTw3DpmZ/Whats-App-Image-2026-12-02-at-7-53-18-PM-(1).jpg"
+                        alt="Holistic Gospel propagation and community care"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/assets/aistudio/Donation_WordPress_Theme_2aed6214.jpg';
+                        }}
                       />
                     </div>
                   </div>

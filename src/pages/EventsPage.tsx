@@ -172,10 +172,14 @@ export const EventsPage: React.FC = () => {
       <section className="reveal-up w-full relative overflow-hidden bg-[#000a37] text-white min-h-[260px] sm:min-h-[320px] lg:min-h-[360px] flex items-end py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-12 xl:px-16 shadow-md border-b border-white/10">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1920&q=80"
+            src="https://i.postimg.cc/NG1P5mYp/Whats-App-Image-2026-12-02-at-7-53-11-PM-(1).jpg"
             alt="Mercy Link Foundation Africa Gatherings and Conferences"
             className="reveal-image absolute inset-0 w-full h-full object-cover object-center scale-105"
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src =
+                'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1920&q=80';
+            }}
           />
           {/* 50% Opacity Transparent Navy Blue Overlay (#000a37) */}
           <div className="absolute inset-0 bg-[#000a37]/50" />
